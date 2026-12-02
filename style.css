@@ -1,0 +1,210 @@
+:root {
+  --paper: #f3ecdf;
+  --ink: #1e1a16;
+  --muted: #5e564c;
+  --card: #fffaf3;
+  --line: #e2d5c3;
+  --teal: #0c5c56;
+  --teal-deep: #08443f;
+  --good: #1d6b45;
+  --good-bg: #e7f5ec;
+  --bad: #8f342c;
+  --bad-bg: #fbeceb;
+  --shadow: 0 16px 40px rgba(58, 40, 18, 0.08);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(196, 161, 90, 0.18), transparent 32rem),
+    var(--paper);
+  font-family: "Segoe UI", sans-serif;
+  line-height: 1.45;
+}
+
+button, input { font: inherit; color: inherit; }
+
+.app {
+  width: min(40rem, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2.5rem 0 3rem;
+}
+
+.kicker {
+  margin: 0 0 0.4rem;
+  color: var(--teal);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1, h2 {
+  margin: 0;
+  font-family: Palatino, "Palatino Linotype", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
+h2 { font-size: clamp(1.6rem, 4vw, 2.15rem); }
+
+.lead, .intro, .explanation p, .result p {
+  color: var(--muted);
+}
+
+.lead { margin: 0.8rem 0 1.5rem; max-width: 36rem; }
+
+.level-list, .choices {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.level-card, .panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.level-card { padding: 1.15rem 1.2rem 1.2rem; }
+
+.level-card h2 { font-size: 1.45rem; }
+
+.meta {
+  margin: 0.35rem 0 0.7rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.intro { margin: 0 0 1rem; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+}
+
+.button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.72rem 1.15rem;
+  background: var(--teal);
+  color: #fffaf3;
+  cursor: pointer;
+}
+
+.button:hover { background: var(--teal-deep); }
+
+.button.secondary {
+  background: transparent;
+  color: var(--teal-deep);
+  border: 1px solid var(--line);
+}
+
+.button:focus-visible, .choice:focus-visible {
+  outline: 3px solid #c4a15a;
+  outline-offset: 2px;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.8rem 0 0.7rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.track {
+  height: 0.4rem;
+  margin-bottom: 1.2rem;
+  border-radius: 999px;
+  background: #e7dccb;
+  overflow: hidden;
+}
+
+.track span {
+  display: block;
+  height: 100%;
+  background: var(--teal);
+}
+
+.prompt { margin: 0 0 1rem; }
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.85rem 0.95rem;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.choice:hover:not(:disabled) { border-color: var(--teal); }
+
+.choice:disabled { cursor: default; }
+
+.choice .mark {
+  flex: 0 0 auto;
+  width: 1.8rem;
+  height: 1.8rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f3ecdf;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.choice.is-correct {
+  border-color: var(--good);
+  background: var(--good-bg);
+}
+
+.choice.is-wrong {
+  border-color: var(--bad);
+  background: var(--bad-bg);
+}
+
+.explanation, .result {
+  margin-top: 1rem;
+  padding: 1rem 1.1rem 1.15rem;
+}
+
+.explanation h3, .result h2 { margin-bottom: 0.35rem; }
+
+.explanation h3 {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+.explanation p, .result p { margin: 0.25rem 0 0; }
+
+.errors {
+  padding: 1.1rem 1.2rem;
+  background: var(--bad-bg);
+  border: 1px solid #e4b8b4;
+  border-radius: 18px;
+}
+
+.errors ul { margin: 0.6rem 0 0; padding-left: 1.2rem; }
+
+.errors code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.92em;
+}

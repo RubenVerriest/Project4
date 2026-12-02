@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "levels": [
+    {
+      "id": "wereld-en-weetjes",
+      "title": "Wereld en weetjes",
+      "order": 1,
+      "intro": "Vijf vragen over plaatsen, wetenschap en kunst. Vier goede antwoorden zijn genoeg om te slagen.",
+      "passScore": 4,
+      "questions": [
+        {
+          "id": "hoofdstad-belgie",
+          "prompt": "Wat is de hoofdstad van België?",
+          "choices": [
+            { "id": "antwerpen", "text": "Antwerpen" },
+            { "id": "brussel", "text": "Brussel" },
+            { "id": "gent", "text": "Gent" },
+            { "id": "luik", "text": "Luik" }
+          ],
+          "answer": "brussel",
+          "explanation": "Brussel is de hoofdstad van België en een van de zetels van de Europese Unie."
+        },
+        {
+          "id": "provincies-nederland",
+          "prompt": "Hoeveel provincies telt Nederland?",
+          "choices": [
+            { "id": "tien", "text": "10" },
+            { "id": "elf", "text": "11" },
+            { "id": "twaalf", "text": "12" },
+            { "id": "dertien", "text": "13" }
+          ],
+          "answer": "twaalf",
+          "explanation": "Nederland heeft twaalf provincies, van Groningen tot Limburg."
+        },
+        {
+          "id": "element-au",
+          "prompt": "Welk scheikundig element heeft het symbool Au?",
+          "choices": [
+            { "id": "zilver", "text": "Zilver" },
+            { "id": "aluminium", "text": "Aluminium" },
+            { "id": "argon", "text": "Argon" },
+            { "id": "goud", "text": "Goud" }
+          ],
+          "answer": "goud",
+          "explanation": "Au komt van het Latijnse aurum, goud."
+        },
+        {
+          "id": "nachtwacht",
+          "prompt": "Wie schilderde De Nachtwacht?",
+          "choices": [
+            { "id": "vermeer", "text": "Johannes Vermeer" },
+            { "id": "van-gogh", "text": "Vincent van Gogh" },
+            { "id": "rembrandt", "text": "Rembrandt van Rijn" },
+            { "id": "rubens", "text": "Peter Paul Rubens" }
+          ],
+          "answer": "rembrandt",
+          "explanation": "Rembrandt voltooide De Nachtwacht in 1642. Het schilderij hangt in het Rijksmuseum in Amsterdam."
+        },
+        {
+          "id": "langste-rivier-europa",
+          "prompt": "Welke rivier is de langste van Europa?",
+          "choices": [
+            { "id": "donau", "text": "De Donau" },
+            { "id": "rijn", "text": "De Rijn" },
+            { "id": "wolga", "text": "De Wolga" },
+            { "id": "elbe", "text": "De Elbe" }
+          ],
+          "answer": "wolga",
+          "explanation": "De Wolga is ongeveer 3530 kilometer lang en stroomt door Rusland. Daarmee is ze langer dan de Donau, de Rijn en de Elbe."
+        }
+      ]
+    }
+  ]
+}

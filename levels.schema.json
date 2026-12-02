@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "levels.schema.json",
+  "title": "Kennisronde-pakket",
+  "description": "Contract voor data/levels.json. Een nieuw level is een extra object in levels. Laat index.html, css/ en js/ ongemoeid: de spelcode leest alleen dit formaat en sorteert op order. Het juiste antwoord is altijd het id van een keuze, nooit een positie (0, 1, 2) of een letter (A, B, C). De spelcode husselt de keuzes bij elke poging. version blijft 1 tot het contract bewust wijzigt.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "levels"],
+  "properties": {
+    "version": {
+      "const": 1,
+      "description": "Contractversie. Alleen verhogen samen met een bewuste wijziging van js/game.js."
+    },
+    "levels": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Speelbare levels. Elk id en elke order-waarde komt precies één keer voor.",
+      "items": { "$ref": "#/$defs/level" }
+    }
+  },
+  "$defs": {
+    "level": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "order", "intro", "passScore", "questions"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "Stabiele sleutel, bijvoorbeeld wereld-en-weetjes."
+        },
+        "title": { "type": "string", "minLength": 1 },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Weergavevolgorde op het startscherm. Uniek binnen het pakket."
+        },
+        "intro": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Korte tekst op de levelkaart, vóór de speler start."
+        },
+        "passScore": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Aantal goede antwoorden dat nodig is om te slagen. Nooit hoger dan het aantal vragen."
+        },
+        "questions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/question" }
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "prompt", "choices", "answer"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "Uniek binnen het level."
+        },
+        "prompt": { "type": "string", "minLength": 1 },
+        "choices": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "description": "Minstens twee keuzes. Id's zijn uniek binnen de vraag.",
+          "items": { "$ref": "#/$defs/choice" }
+        },
+        "answer": {
+          "type": "string",
+          "description": "Moet exact gelijk zijn aan het id van één keuze in choices."
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optioneel. Verschijnt nadat de speler een keuze heeft gemaakt."
+        }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "text": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
